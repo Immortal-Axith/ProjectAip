@@ -1,13 +1,15 @@
 var express = require('express');
 var router = express.Router();
 var Cash = require('../models/cash').Cash;
+var checkAuth = require("../middlewares/checkAuth.js");
 var createError = require('http-errors');
 
 // router.get('/', function(req, res) {
 //   res.send('Новый маршрутизатор, для маршрутов, начинающихся с cash');
 // });
 
-router.get('/:nick', async (req, res, next) => {
+/* Страница валют */
+router.get('/:nick', checkAuth, async (req, res, next) => {
   try {
     const cash = await Cash.findOne({ nick: req.params.nick });
     console.log('НАЙДЕНО:', cash);
